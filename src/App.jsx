@@ -3,14 +3,15 @@ import './App.css'
 import TodoList from './components/ToDoList/TodoList'
 import AddTodo from './components/AddTodo/AddTodo'
 import TodoContext from './context/TodoContext'
+import TodoReducer from './reducers/TodoReducer'
 
 function App() {
+  const [todos, dispatch] = useReducer(TodoReducer, []);
 
-  const [todos, setTodos] = useState([]);
 
   return (
     <>
-      <TodoContext.Provider value={{todos, setTodos}}>
+      <TodoContext.Provider value={{todos, dispatch}}>
         <AddTodo/>
         <TodoList/>
       </TodoContext.Provider>

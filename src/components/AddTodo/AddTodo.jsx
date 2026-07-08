@@ -3,9 +3,12 @@ import "./AddTodo.css";
 import TodoContext from "../../context/TodoContext";
 
 function AddTodo() {
-    const {todos, setTodos} = useContext(TodoContext);
-
+    const {todos, dispatch} = useContext(TodoContext);
     const [todoText, setTodoText] = useState('');
+
+    function addTodo(todoText) {
+        dispatch({type: 'add_todo', payload: {todoText}});
+    }
     return (
         <div className="add-todo">
             <input 
@@ -15,8 +18,7 @@ function AddTodo() {
                 value={todoText}
             />
             <button onClick={()=> {
-                const nextId = todos.length +1;
-                setTodos([...todos, {id: nextId, text:todoText, isFinished:false}])
+                addTodo(todoText);
                 setTodoText("");
             }}>Submit</button>
         </div>

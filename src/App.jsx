@@ -1,25 +1,21 @@
-import { useState } from 'react'
+import { useReducer, useState } from 'react'
 import './App.css'
 import TodoList from './components/ToDoList/TodoList'
 import AddTodo from './components/AddTodo/AddTodo'
+import TodoContext from './context/TodoContext'
 
 function App() {
 
-  const [todos, setTodos] = useState([
-    {id:1, text: "todo 1", isFinished: true},
-    {id:2, text: "todo 2", isFinished: false},
-  ]);
-
-  function addTodos(todoText) {
-    const nextId = todos.length +1;
-    setTodos([...todos, {id: nextId, text:todoText, isFinished:false}])
-  }
+  const [todos, setTodos] = useState([]);
 
   return (
     <>
-    <AddTodo addTodos={addTodos}/>
-    <TodoList todos={todos} setTodos={setTodos}/>
+      <TodoContext.Provider value={{todos, setTodos}}>
+        <AddTodo/>
+        <TodoList/>
+      </TodoContext.Provider>
     </>
+    
   )
 }
 

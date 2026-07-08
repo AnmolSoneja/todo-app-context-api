@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import "./AddTodo.css";
+import TodoContext from "../../context/TodoContext";
 
-function AddTodo({addTodos}) {
+function AddTodo() {
+    const {todos, setTodos} = useContext(TodoContext);
 
     const [todoText, setTodoText] = useState('');
     return (
@@ -13,7 +15,8 @@ function AddTodo({addTodos}) {
                 value={todoText}
             />
             <button onClick={()=> {
-                addTodos(todoText);
+                const nextId = todos.length +1;
+                setTodos([...todos, {id: nextId, text:todoText, isFinished:false}])
                 setTodoText("");
             }}>Submit</button>
         </div>
